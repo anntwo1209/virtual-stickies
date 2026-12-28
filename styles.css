@@ -20,6 +20,13 @@ nav{display:flex;gap:8px}
 .cover p{margin:0 0 12px}.lede{font-size:21px;font-weight:700}
 .cover .logo{margin:auto 0 0}
 .setup form>label:first-child{margin-top:0}
+/* cover photo with the brand's connector line and dot grid */
+.shot{position:relative;margin:24px 0 48px;width:min(100%,calc(46vh * 1.5));min-width:min(100%,320px)}
+.shot img{position:relative;z-index:1;display:block;width:100%;height:auto;border-radius:6.7% / 10%}
+.shot::before{content:"";position:absolute;left:-44px;top:-12px;width:44px;height:45%;border-left:3px solid var(--accent);border-bottom:3px solid var(--accent);border-bottom-left-radius:18px}
+.shot figcaption{position:absolute;left:-6px;top:calc(45% - 12px - 7px);z-index:2;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+.shot::after{content:"";position:absolute;right:-18px;bottom:-24px;width:200px;height:60px;background:radial-gradient(circle,var(--ink) 2px,transparent 2.5px) 0 0/12px 12px}
+
 form label{display:block;margin:14px 0;font-weight:600}
 form label>*{display:block;margin-top:4px;font-weight:400}
 fieldset{border:0;padding:0;margin:14px 0}
@@ -51,7 +58,7 @@ legend{font-weight:600}
 .tagline{grid-column:3;justify-self:end;margin:0;background:var(--accent);border-radius:30px;padding:6px 16px;font-size:14px;font-weight:700}
 #printHead{display:none}
 @media(max-width:1000px){#bar{grid-template-columns:1fr;justify-items:center}#pads,.tagline{grid-column:1;justify-self:center}}
-@media(max-width:800px){#home{grid-template-columns:1fr;padding:32px 20px;gap:28px}.cover .logo{margin-top:12px}}
+@media(max-width:800px){#home{grid-template-columns:1fr;padding:32px 20px;gap:28px}.cover .logo{margin-top:12px}.shot{width:100%;margin:12px 0 36px}.shot::before,.shot figcaption{display:none}.shot::after{right:-8px;width:140px}}
 .pad{width:52px;height:52px;min-height:0;padding:0;border-radius:3px;border:1px solid rgba(31,31,31,.25);box-shadow:3px 3px 0 var(--paper),4px 4px 0 var(--muted);touch-action:none;font-size:24px}
 dialog{border:1px solid var(--rule);border-radius:14px;padding:16px;width:min(420px,calc(100vw - 24px))}
 dialog::backdrop{background:rgba(31,31,31,.4)}
@@ -85,3 +92,4 @@ textarea{width:100%;height:160px;padding:14px;border:1px solid var(--rule);font-
   .notes,.group{grid-template-columns:repeat(4,1fr)}
   .note{break-inside:avoid}
 }
+@media screen and (min-width:801px){.cover{position:relative}}

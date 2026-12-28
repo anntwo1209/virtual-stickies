@@ -1,7 +1,7 @@
 // Network first, so updates arrive straight away; the saved copy is used when offline.
-const CACHE = 'virtual-stickies-v3';
+const CACHE = 'virtual-stickies-v4';
 const SHELL = ['/', '/styles.css', '/app.js', '/config.js', '/manifest.webmanifest',
-  '/icons/icon.svg', '/icons/icon-192.png', '/icons/icon-512.png'];
+  '/icons/icon.svg', '/icons/icon-192.png', '/icons/icon-512.png', '/photos/workshop.jpg'];
 
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(
