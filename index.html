@@ -23,6 +23,7 @@
     <button id="share">Copy link</button>
     <button id="pdf">PDF</button>
     <button id="xlsx">Excel</button>
+    <button id="delBoard" hidden>Delete board</button>
   </nav>
 </header>
 <p id="banner" hidden></p>
@@ -48,7 +49,7 @@
       <button type="button" id="addSection">Add a section</button>
     </fieldset>
     <button class="primary">Create board</button>
-    <p class="privacy">Please leave out personal or confidential details. Anyone with the board’s link can read it and add notes, and boards stay saved after your session.</p>
+    <p class="privacy">Please leave out personal or confidential details. Anyone with the board’s link can read it and add notes. Boards are deleted after 90 days, so save a PDF or Excel copy of anything you want to keep.</p>
   </form>
   <section id="recent" hidden><h3>Your recent boards</h3><ul></ul></section>
   </div>
@@ -59,6 +60,7 @@
   <div id="tabs"></div>
   <div id="columns"></div>
   <footer id="bar">
+    <p id="expires"></p>
     <div id="pads" aria-label="Sticky pads. Tap one, or drag it onto a section."></div>
     <p class="tagline">Leave people better than when we found them.</p>
   </footer>

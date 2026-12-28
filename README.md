@@ -14,7 +14,8 @@ A sticky-note ideas board for desktop and phone, inspired by IdeaBoardz.
 - Anyone with the link can add, move, group, recolour and vote.
 - Only the browser that wrote a note can edit its words or delete it.
 - People are asked, on the start page and in the note editor, to leave out personal or confidential details.
-- Boards are kept until deleted from the database; there is no automatic clean-up yet.
+- A board and its notes are deleted for good 90 days after it was created. A daily database job (`vs-delete-old-boards`, 3am Singapore time) does this.
+- The person who created a board can delete it sooner with "Delete board", from the same browser. Boards made before 28 December 2026 have no recorded creator, so only the 90-day rule applies to them.
 - One vote per note per browser (a private window counts as another browser).
 
 ## Deploy on Vercel

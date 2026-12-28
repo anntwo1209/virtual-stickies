@@ -49,7 +49,7 @@ async function rpc(fn, args) {
 }
 const change = (id, fn) => { const b = read('vs:board:' + id); if (!b) return; fn(b); if (!write('vs:board:' + id, b)) throw new Error('This browser is not saving data'); };
 const local = {
-  create(title, titles) { const id = uid(); if (!write('vs:board:' + id, { id, title, sections: titles.map(t => ({ id: uid(), title: t })), notes: [] })) throw new Error('This browser is not saving data'); return id; },
+  create(title, titles) { const id = uid(); if (!write('vs:board:' + id, { id, title, mine: true, sections: titles.map(t => ({ id: uid(), title: t })), notes: [] })) throw new Error('This browser is not saving data'); return id; },
   get(id) { const b = read('vs:board:' + id); if (b) b.notes.sort((a, c) => a.pos - c.pos).forEach(n => { n.mine = true; n.voted = !!n.votes; }); return b; },
   add(id, section, body, color) { change(id, b => b.notes.push({ id: uid(), section, group: null, body, color, pos: Math.max(0, ...b.notes.map(n => n.pos)) + 1, votes: 0 })); },
   edit(id, note, body, color) { change(id, b => Object.assign(b.notes.find(n => n.id === note) || {}, { body, color })); },
@@ -60,16 +60,18 @@ const local = {
     else if (!withId) Object.assign(n, { group: null, section, pos });
   }); },
   vote(id, note) { change(id, b => { const n = b.notes.find(x => x.id === note); if (n) n.votes = n.votes ? 0 : 1; }); },
-  remove(id, note) { change(id, b => b.notes = b.notes.filter(n => n.id !== note)); }
+  remove(id, note) { change(id, b => b.notes = b.notes.filter(n => n.id !== note)); },
+  removeBoard(id) { memory.delete('vs:board:' + id); try { localStorage.removeItem('vs:board:' + id); } catch { /* storage is blocked */ } return true; }
 };
 const remote = {
-  create: (title, titles) => rpc('vs_create_board', { p_title: title, p_sections: titles }),
+  create: (title, titles) => rpc('vs_create_board', { p_title: title, p_sections: titles, p_token: token }),
   get: id => rpc('vs_get_board', { p_board: id, p_token: token }),
   add: (id, section, body, color) => rpc('vs_add_note', { p_board: id, p_section: section, p_body: body, p_color: color, p_token: token }),
   edit: (id, note, body, color) => rpc('vs_edit_note', { p_board: id, p_note: note, p_body: body, p_color: color, p_token: token }),
   move: (id, note, section, pos, withId) => rpc('vs_move_note', { p_board: id, p_note: note, p_section: section, p_pos: pos, p_with: withId }),
   vote: (id, note) => rpc('vs_vote', { p_board: id, p_note: note, p_token: token }),
-  remove: (id, note) => rpc('vs_delete_note', { p_board: id, p_note: note, p_token: token })
+  remove: (id, note) => rpc('vs_delete_note', { p_board: id, p_note: note, p_token: token }),
+  removeBoard: id => rpc('vs_delete_board', { p_board: id, p_token: token })
 };
 const store = live ? remote : local;
 
@@ -77,6 +79,7 @@ let board = null, boardId = null, channel = null, realtime = null, drag = null, 
 let toastTimer;
 function toast(msg) { $('#toast').textContent = msg; clearTimeout(toastTimer); toastTimer = setTimeout(() => $('#toast').textContent = '', 3500); }
 
+const forget = id => write('vs:recent', read('vs:recent', []).filter(r => r.id !== id));
 async function act(fn) {
   try { await fn(); channel?.send({ type: 'broadcast', event: 'changed', payload: {} }); }
   catch (e) { toast('That did not save: ' + e.message); }
@@ -88,7 +91,7 @@ async function refresh() {
   let b;
   try { b = await store.get(id); } catch { toast('Cannot reach the board. Trying again.'); return; }
   if (id !== boardId || seq !== loadSeq || drag?.ghost) return;
-  if (!b) { toast(live ? 'That board was not found' : 'That board is not saved in this browser'); location.hash = ''; return; }
+  if (!b) { forget(id); toast(live ? 'That board was not found. It may have been deleted.' : 'That board is not saved in this browser'); location.hash = ''; return; }
   board = b;
   const s = JSON.stringify(b);
   if (s !== seen) { seen = s; render(); }
@@ -112,6 +115,8 @@ function noteEl(n) {
 function render() {
   $('#boardTitle').textContent = $('#printHead h2').textContent = board.title;
   document.title = board.title + ' · Virtual Stickies';
+  $('#delBoard').hidden = !board.mine;
+  $('#expires').textContent = board.expires ? 'This board will be deleted on ' + new Date(board.expires).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) + '.' : '';
   const cols = $('#columns'), x = cols.scrollLeft, tops = [...cols.children].map(c => c.scrollTop);
   current = Math.min(current, board.sections.length - 1);
   cols.replaceChildren(...board.sections.map(s => {
@@ -282,6 +287,17 @@ $('#share').onclick = async () => {
   catch { prompt('Copy this link', location.href); }
 };
 
+$('#delBoard').onclick = async () => {
+  const b = board;
+  if (!b || !confirm(`Delete “${b.title}” and all its notes for everyone? This can’t be undone.`)) return;
+  try { if (!await store.removeBoard(b.id)) throw new Error('only the person who created it can delete it'); }
+  catch (e) { toast('The board was not deleted: ' + e.message); return; }
+  channel?.send({ type: 'broadcast', event: 'changed', payload: {} });
+  forget(b.id);
+  if (boardId === b.id) location.hash = '';
+  toast('Board deleted');
+};
+
 /* ---------- home and routing ---------- */
 const create = $('#create');
 function sectionInput(value = '') {
@@ -322,7 +338,7 @@ async function route() {
   boardId = location.hash.match(/^#b\/([0-9a-f-]{36})$/)?.[1] || null;
   board = null; seen = ''; current = 0;
   $('#home').hidden = !!boardId; $('#board').hidden = $('#tools').hidden = !boardId;
-  $('#columns').replaceChildren(); $('#tabs').replaceChildren(); $('#boardTitle').textContent = '';
+  $('#columns').replaceChildren(); $('#tabs').replaceChildren(); $('#boardTitle').textContent = $('#expires').textContent = ''; $('#delBoard').hidden = true;
   document.title = 'Virtual Stickies';
   const recent = read('vs:recent', []);
   if (!boardId) {
