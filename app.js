@@ -91,7 +91,7 @@ function noteEl(n) {
   return e;
 }
 function render() {
-  $('#boardTitle').textContent = board.title;
+  $('#boardTitle').textContent = $('#printHead h2').textContent = board.title;
   document.title = board.title + ' · Virtual Stickies';
   const cols = $('#columns'), x = cols.scrollLeft, tops = [...cols.children].map(c => c.scrollTop);
   current = Math.min(current, board.sections.length - 1);
