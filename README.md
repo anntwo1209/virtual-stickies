@@ -25,6 +25,10 @@ Live at https://stickies.purposeatwork.io. The first address, https://virtual-st
 Shared boards are switched on: `config.js` points to the Supabase project "virtual-stickies" (Singapore).
 To use a different project, run `supabase/schema.sql` on it once and update `config.js`. Never use a secret or service_role key.
 
+## Keeping the database awake
+Supabase's free plan pauses a project that has little use for a week. `api/keepalive.js` makes one small read every six hours (set in `vercel.json`) to prevent this. It is not guaranteed.
+If the project is paused anyway, open it in the Supabase dashboard and choose "Resume project". On Supabase's paid plan this check is not needed and can be removed.
+
 ## Install as an app
 - Android and desktop Chrome or Edge: use "Install app" in the header.
 - iPhone and iPad: Share, then "Add to Home Screen".
