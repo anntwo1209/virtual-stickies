@@ -48,6 +48,7 @@
       <button type="button" id="addSection">Add a section</button>
     </fieldset>
     <button class="primary">Create board</button>
+    <p class="privacy">Please leave out personal or confidential details. Anyone with the board’s link can read it and add notes, and boards stay saved after your session.</p>
   </form>
   <section id="recent" hidden><h3>Your recent boards</h3><ul></ul></section>
   </div>
@@ -65,7 +66,8 @@
 
 <dialog id="editor">
   <form method="dialog">
-    <textarea name="body" maxlength="280" required aria-label="Your idea" placeholder="One idea per note"></textarea>
+    <textarea name="body" maxlength="280" required aria-label="Your idea" placeholder="One idea per note" aria-describedby="noteprivacy"></textarea>
+    <p class="privacy" id="noteprivacy">Leave out personal or confidential details.</p>
     <div class="swatches" role="radiogroup" aria-label="Note colour"></div>
     <label class="move">Section<select name="section"></select></label>
     <div class="actions">

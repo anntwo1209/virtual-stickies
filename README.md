@@ -13,10 +13,13 @@ A sticky-note ideas board for desktop and phone, inspired by IdeaBoardz.
 ## How it behaves
 - Anyone with the link can add, move, group, recolour and vote.
 - Only the browser that wrote a note can edit its words or delete it.
+- People are asked, on the start page and in the note editor, to leave out personal or confidential details.
+- Boards are kept until deleted from the database; there is no automatic clean-up yet.
 - One vote per note per browser (a private window counts as another browser).
 
 ## Deploy on Vercel
 Import this repository in Vercel. Framework preset: Other. There is no build command; the site is served as it is.
+Live at https://stickies.purposeatwork.io. The first address, https://virtual-stickies.vercel.app, still works so that older board links open.
 
 Shared boards are switched on: `config.js` points to the Supabase project "virtual-stickies" (Singapore).
 To use a different project, run `supabase/schema.sql` on it once and update `config.js`. Never use a secret or service_role key.
