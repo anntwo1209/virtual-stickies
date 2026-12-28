@@ -41,7 +41,8 @@
   <div class="setup">
   <form id="create">
     <label>Board name<input name="title" maxlength="80" required placeholder="Team retro, 4 January"></label>
-    <label>Layout<select name="layout"></select></label>
+    <label>Layout<select name="layout" aria-describedby="about"></select></label>
+    <p id="about" hidden></p>
     <fieldset><legend>Sections (1 to 10)</legend>
       <div id="sectionInputs"></div>
       <button type="button" id="addSection">Add a section</button>

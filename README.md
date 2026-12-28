@@ -5,7 +5,7 @@ A sticky-note ideas board for desktop and phone, inspired by IdeaBoardz.
 ## Design specification (from interview, 28 December 2026)
 - Use: client workshops, team brainstorms and retros, training, personal idea collecting
 - Sharing: live boards by link; no sign-in or nickname
-- Layouts: custom (1 to 10 sections), Retro, SWOT, Start/Stop/Continue
+- Layouts: custom (1 to 10 sections), Retro, SWOT, Start/Stop/Continue, 4Ls, Mad/Sad/Glad, Sailboat, What?/So What?/Now What?, After Action Review, SOAR, Impact–Effort Matrix, Circles of Control, Influence and Concern
 - Features: voting, drag, group, recolour, PDF and Excel export
 - Look: Purpose at Work brand
 - Not included (question unanswered): lock board, owner moderation, vote limits, hide until reveal

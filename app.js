@@ -6,7 +6,26 @@ const LAYOUTS = {
   'Custom sections': ['Ideas', 'Questions', 'Next steps'],
   'Retro': ['Went well', 'To improve', 'Actions'],
   'SWOT': ['Strengths', 'Weaknesses', 'Opportunities', 'Threats'],
-  'Start, Stop, Continue': ['Start', 'Stop', 'Continue']
+  'Start, Stop, Continue': ['Start', 'Stop', 'Continue'],
+  '4Ls Retrospective': ['Liked', 'Learned', 'Lacked', 'Longed for'],
+  'Mad, Sad, Glad': ['Mad', 'Sad', 'Glad'],
+  'Sailboat Retrospective': ['Island: our destination', 'Wind: what propels us', 'Anchors: what holds us back', 'Rocks: risks'],
+  'What? So What? Now What?': ['What? What happened', 'So what? What it means', "Now what? What we'll do differently"],
+  'After Action Review (AAR)': ['What did we expect to happen?', 'What actually happened?', 'Why was there a difference?', 'What can we learn?'],
+  'SOAR Analysis': ['Strengths', 'Opportunities', 'Aspirations', 'Results'],
+  'Impact–Effort Matrix': ['Quick wins: high impact, low effort', 'Major projects: high impact, high effort', 'Fill-ins: low impact, low effort', 'Time sinks: low impact, high effort'],
+  'Circles of Control, Influence and Concern': ['Control: what we can control', 'Influence: what we can influence', 'Concern: outside our influence']
+};
+// shown under the layout list when a board is being set up
+const ABOUT = {
+  '4Ls Retrospective': 'What did we like, learn, lack, and long for?',
+  'Mad, Sad, Glad': 'What frustrated us, disappointed us, and made us happy?',
+  'Sailboat Retrospective': 'The island is our destination, wind is what propels us, anchors hold us back, and rocks represent risks.',
+  'What? So What? Now What?': 'What happened? What does it mean? What will we do differently?',
+  'After Action Review (AAR)': 'What did we expect to happen? What actually happened? Why was there a difference? What can we learn?',
+  'SOAR Analysis': 'Explore strengths, opportunities, aspirations, and desired results. A strengths-based alternative to SWOT.',
+  'Impact–Effort Matrix': 'Prioritize ideas according to their potential impact and the effort required to implement them.',
+  'Circles of Control, Influence and Concern': "Distinguish between what we can control, what we can influence, and what lies outside our influence. Adapted from Stephen Covey's work."
 };
 const memory = new Map(); // used when the browser blocks storage, such as in some file previews
 const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k) ?? memory.get(k)) ?? d; } catch { try { return JSON.parse(memory.get(k)) ?? d; } catch { return d; } } };
@@ -274,7 +293,11 @@ function sectionInput(value = '') {
   $('#addSection').hidden = $('#sectionInputs').children.length >= 10;
 }
 create.layout.append(...Object.keys(LAYOUTS).map(k => el('option', { textContent: k })));
-const fill = () => { $('#sectionInputs').replaceChildren(); LAYOUTS[create.layout.value].forEach(sectionInput); };
+const fill = () => {
+  const about = ABOUT[create.layout.value];
+  $('#about').textContent = about || ''; $('#about').hidden = !about;
+  $('#sectionInputs').replaceChildren(); LAYOUTS[create.layout.value].forEach(sectionInput);
+};
 create.layout.onchange = fill; fill();
 $('#addSection').onclick = () => sectionInput();
 create.onsubmit = async ev => {
