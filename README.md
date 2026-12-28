@@ -18,11 +18,8 @@ A sticky-note ideas board for desktop and phone, inspired by IdeaBoardz.
 ## Deploy on Vercel
 Import this repository in Vercel. Framework preset: Other. There is no build command; the site is served as it is.
 
-Until `config.js` has Supabase details, the app runs in demo mode and boards stay in one browser.
-
-## Switch on shared boards
-1. Run `supabase/schema.sql` once on a Supabase project.
-2. Put the project URL and publishable key in `config.js` and push. Never use the secret or service_role key.
+Shared boards are switched on: `config.js` points to the Supabase project "virtual-stickies" (Singapore).
+To use a different project, run `supabase/schema.sql` on it once and update `config.js`. Never use a secret or service_role key.
 
 ## Install as an app
 - Android and desktop Chrome or Edge: use "Install app" in the header.

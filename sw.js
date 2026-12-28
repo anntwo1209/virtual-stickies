@@ -1,5 +1,5 @@
 // Network first, so updates arrive straight away; the saved copy is used when offline.
-const CACHE = 'virtual-stickies-v1';
+const CACHE = 'virtual-stickies-v2';
 const SHELL = ['/', '/styles.css', '/app.js', '/config.js', '/manifest.webmanifest',
   '/icons/icon.svg', '/icons/icon-192.png', '/icons/icon-512.png'];
 
